@@ -9,10 +9,10 @@ test("returns an objects of properties: average, min, max, and length", () => {
 });
 
 test("type not an array", () => {
-  expect(analyzeArray({} || "")).toBe("Error: Array is expected");
+  expect(() => analyzeArray({} || "")).toThrow("Array is expected");
 });
 test("type is Array but contains non-numeric value", () => {
-  expect(analyzeArray([12, "3", "c"])).toBe(
-    "Error: Array can only contain numbers"
+  expect(() => analyzeArray([12, "3", "c"])).toThrow(
+    "Array can only contain numbers"
   );
 });
